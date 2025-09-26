@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3 uid="uid://c78i7go8snp1x"]
+
+[ext_resource type="Script" uid="uid://cp6vx337nxfbo" path="res://dead_menu.gd" id="1_deumt"]
+[ext_resource type="Texture2D" uid="uid://c1c2kl3lfw6h2" path="res://1b8bfc4c-1af7-42fc-89ed-1ea824607ef7.png" id="2_h40ow"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wugcc"]
+texture = ExtResource("2_h40ow")
+modulate_color = Color(0.2231029, 0.2231029, 0.22310287, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_deumt"]
+bg_color = Color(4.7529116e-07, 0.25567034, 0.17977, 1)
+
+[node name="Deadmenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_deumt")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+offset_left = -5.0
+offset_right = 1283.0
+offset_bottom = 729.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_wugcc")
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.47200003
+anchor_top = 0.59400004
+anchor_right = 0.47200003
+anchor_bottom = 0.59400004
+offset_left = -234.93604
+offset_top = -208.02603
+offset_right = 281.06396
+offset_bottom = -71.02603
+theme_override_font_sizes/font_size = 100
+text = "You Died :("
+
+[node name="restart" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48100004
+anchor_top = 0.58400005
+anchor_right = 0.48100004
+anchor_bottom = 0.58400005
+offset_left = -232.68005
+offset_top = -61.48004
+offset_right = 239.31995
+offset_bottom = 71.51996
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_deumt")
+text = "Restart"
+
+[connection signal="pressed" from="restart" to="." method="_on_restart_pressed"]
